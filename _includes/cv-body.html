@@ -110,6 +110,9 @@
           </ul>
           <p class="actions">
             <a class="btn btn-primary" href="{{ cv.links.linkedin }}" target="_blank" rel="me noopener">{{ ui.btn_linkedin[l] }}<span class="sr-only"> {{ ui.new_tab[l] }}</span></a>
+            {%- if cv.links.mvp %}
+            <a class="btn" href="{{ cv.links.mvp }}" target="_blank" rel="me noopener">{{ ui.btn_mvp[l] }}<span class="sr-only"> {{ ui.new_tab[l] }}</span></a>
+            {%- endif %}
             <a class="btn" href="mailto:{{ cv.links.email }}">{{ ui.btn_email[l] }}</a>
             {%- assign pdf = cv.meta.pdf[l] -%}
             {%- if pdf and pdf != '' %}

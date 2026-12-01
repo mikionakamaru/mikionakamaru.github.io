@@ -23,6 +23,7 @@ links:
   github: https://github.com/mikionakamaru
   transcript: https://learn.microsoft.com/en-us/users/mikionakamaru/transcript/vnn42c6ool6ojrr
   blog: /
+  mvp: https://mvp.microsoft.com/en-US/MVP/profile/e8648dfb-ae18-4253-8117-743dbaa89d9d
 
 ui:
   skip:
@@ -68,6 +69,9 @@ ui:
   btn_linkedin:
     pt: LinkedIn
     en: LinkedIn
+  btn_mvp:
+    pt: Microsoft MVP
+    en: Microsoft MVP
   btn_email:
     pt: E-mail
     en: Email
@@ -257,7 +261,6 @@ hero:
   facts:
     - pt: Microsoft MVP em Security, 2026-2027
       en: Microsoft MVP in Security, 2026-2027
-      ref: 5
     - pt: "Em TI desde %since%"
       en: "In IT since %since%"
     - pt: "%active% certificações Microsoft ativas"
@@ -344,18 +347,6 @@ evidence:
       en: >-
         Advanced Hunting queries that turn into a report a client's IT manager can read on
         their own, with translated status and a recommended action on every row.
-  - n: 5
-    url: https://mvp.microsoft.com/en-US/MVP/profile/e8648dfb-ae18-4253-8117-743dbaa89d9d
-    title:
-      pt: Perfil oficial no Microsoft MVP
-      en: Official Microsoft MVP profile
-    text:
-      pt: Categoria Security, área SIEM & XDR (Microsoft Sentinel e Defender XDR), ciclo 2026-2027.
-      en: Security category, SIEM & XDR technology area (Microsoft Sentinel and Defender XDR), 2026-2027 cycle.
-    extra_url: https://www.credly.com/badges/64afafab-24cb-48c1-aacd-ab8a3cc5c539/public_url
-    extra:
-      pt: Badge verificável no Credly.
-      en: Verifiable badge on Credly.
 
 stack:
   - group:
