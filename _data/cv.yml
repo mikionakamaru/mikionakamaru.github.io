@@ -255,6 +255,9 @@ hero:
     en: São José do Rio Preto, Brazil
   # Fatos curtos do hero. ref aponta pro número do cartão em #evidence.
   facts:
+    - pt: Microsoft MVP em Security, 2026-2027
+      en: Microsoft MVP in Security, 2026-2027
+      ref: 5
     - pt: "Em TI desde %since%"
       en: "In IT since %since%"
     - pt: "%active% certificações Microsoft ativas"
@@ -283,10 +286,11 @@ about:
       the machine, the network and the identity behind it actually work.
   - pt: >-
       Também dou treinamento como MCT e conduzo workshops do programa MCI da Microsoft
-      (Threat Protection e Cloud Security).
+      (Threat Protection e Cloud Security). Em 2026 a Microsoft me reconheceu como MVP em
+      Security.
     en: >-
       I also teach as an MCT and run workshops for Microsoft's MCI program (Threat Protection
-      and Cloud Security).
+      and Cloud Security). In 2026 Microsoft recognized me as an MVP in Security.
 
 evidence:
   - n: 1
@@ -340,6 +344,18 @@ evidence:
       en: >-
         Advanced Hunting queries that turn into a report a client's IT manager can read on
         their own, with translated status and a recommended action on every row.
+  - n: 5
+    url: https://mvp.microsoft.com/en-US/MVP/profile/e8648dfb-ae18-4253-8117-743dbaa89d9d
+    title:
+      pt: Perfil oficial no Microsoft MVP
+      en: Official Microsoft MVP profile
+    text:
+      pt: Categoria Security, área SIEM & XDR (Microsoft Sentinel e Defender XDR), ciclo 2026-2027.
+      en: Security category, SIEM & XDR technology area (Microsoft Sentinel and Defender XDR), 2026-2027 cycle.
+    extra_url: https://www.credly.com/badges/64afafab-24cb-48c1-aacd-ab8a3cc5c539/public_url
+    extra:
+      pt: Badge verificável no Credly.
+      en: Verifiable badge on Credly.
 
 stack:
   - group:
@@ -727,6 +743,8 @@ certifications:
 # Não aparecem no transcript do Learn. Sem selo de situação até ter link de verificação.
 # TODO: link de verificação do MCT e do ITIL 4 Foundation, se você quiser mostrar.
 other_credentials:
+  - name: Microsoft MVP, Security (SIEM & XDR)
+    since: { pt: ciclo 2026-2027, en: 2026-2027 cycle }
   - name: Microsoft Certified Trainer (MCT)
     since: { pt: desde dez/2021, en: since Dec 2021 }
   - name: ITIL 4 Foundation
