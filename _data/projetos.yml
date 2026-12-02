@@ -2,6 +2,21 @@
 # Sem nome de cliente. Projetos de empregador oculto não entram.
 # destaque: true = aparece no bloco "Projetos em destaque" do /cv/ (máximo 4).
 items:
+  - id: farma-sentinel-ingestao-citrix-2026
+    ordem: "2026-12"   # AAAA-MM do fim do projeto, pra ordenar
+    empresa: Consultoria
+    periodo: { pt: 2026, en: 2026 }
+    ano: 2026
+    setor: { pt: Indústria, en: Industry }
+    titulo:
+      pt: "Citrix no Sentinel sem conector: da descoberta à produção"
+      en: "Citrix in Sentinel without a connector: from discovery to production"
+    resumo:
+      pt: Levei o Citrix ao Microsoft Sentinel em todas as etapas, sem conector nativo, descobrindo o que chegava pelos eventos do Windows. Criei regras sobre os eventos do Citrix e sobre a telemetria do Defender XDR nos servidores, como fuga de aplicação publicada e reconhecimento de AD dentro da sessão. Validei duas semanas de alertas antes de ligar os incidentes e tratei o ruído com exceções por conta, processo e comando, nunca só por conta.
+      en: Took Citrix into Microsoft Sentinel end to end without a native connector, working out what arrived through Windows events. Built rules on Citrix events and on Defender XDR telemetry from the servers, such as published application breakout and AD reconnaissance inside the session. Validated two weeks of alerts before turning on incidents and handled noise with exceptions based on account, process and command, never on account alone.
+    tags: [Sentinel, KQL, Citrix, Defender XDR, SOAR]
+    destaque: false
+
   - id: farma-sentinel-ingestao-waf-cloudflare-2026
     ordem: "2026-11"   # AAAA-MM do fim do projeto, pra ordenar
     empresa: Consultoria
