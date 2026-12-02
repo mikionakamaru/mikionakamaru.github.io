@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="300" rx="14" fill="#0e1013"/>
+  <text x="450" y="38" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Ciclo de um hunt no Sentinel</text>
+  <defs><marker id="s" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/></marker></defs>
+  <g font-size="13" fill="#e8eaed">
+    <rect x="25" y="80" width="150" height="90" rx="10" fill="#14181d" stroke="#4BB1EA" stroke-width="2"/>
+    <text x="100" y="112" text-anchor="middle" font-weight="700">1. Hipótese</text>
+    <text x="100" y="134" text-anchor="middle" fill="#b8bcc4" font-size="11">frase testável</text>
+    <text x="100" y="152" text-anchor="middle" fill="#b8bcc4" font-size="11">+ tática e técnica</text>
+
+    <rect x="200" y="80" width="150" height="90" rx="10" fill="#14181d" stroke="#4BB1EA" stroke-width="2"/>
+    <text x="275" y="112" text-anchor="middle" font-weight="700">2. New hunt</text>
+    <text x="275" y="134" text-anchor="middle" fill="#b8bcc4" font-size="11">Hunts (Preview)</text>
+    <text x="275" y="152" text-anchor="middle" fill="#b8bcc4" font-size="11">Hypothesis: Unknown</text>
+
+    <rect x="375" y="80" width="150" height="90" rx="10" fill="#14181d" stroke="#71E4D1" stroke-width="2"/>
+    <text x="450" y="112" text-anchor="middle" font-weight="700">3. Consultas</text>
+    <text x="450" y="134" text-anchor="middle" fill="#b8bcc4" font-size="11">Logs aberto pelo hunt</text>
+    <text x="450" y="152" text-anchor="middle" fill="#b8bcc4" font-size="11">balde OUTRO</text>
+
+    <rect x="550" y="80" width="150" height="90" rx="10" fill="#14181d" stroke="#F6F183" stroke-width="2"/>
+    <text x="625" y="112" text-anchor="middle" font-weight="700">4. Bookmark</text>
+    <text x="625" y="134" text-anchor="middle" fill="#b8bcc4" font-size="11">data, host e IP</text>
+    <text x="625" y="152" text-anchor="middle" fill="#b8bcc4" font-size="11">tags e notas</text>
+
+    <rect x="725" y="80" width="150" height="90" rx="10" fill="#14181d" stroke="#9C7AD2" stroke-width="2"/>
+    <text x="800" y="112" text-anchor="middle" font-weight="700">5. Fechar</text>
+    <text x="800" y="134" text-anchor="middle" fill="#b8bcc4" font-size="11">comentário com número</text>
+    <text x="800" y="152" text-anchor="middle" fill="#b8bcc4" font-size="11">Validated / Invalidated</text>
+
+    <line x1="175" y1="125" x2="198" y2="125" stroke="#8a8f98" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="350" y1="125" x2="373" y2="125" stroke="#8a8f98" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="525" y1="125" x2="548" y2="125" stroke="#8a8f98" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="700" y1="125" x2="723" y2="125" stroke="#8a8f98" stroke-width="2" marker-end="url(#s)"/>
+  </g>
+  <rect x="375" y="205" width="325" height="60" rx="10" fill="#14181d" stroke="#F97066" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="537" y="230" text-anchor="middle" fill="#F97066" font-size="13" font-weight="700">OUTRO com linha? O hunt começa ali.</text>
+  <text x="537" y="250" text-anchor="middle" fill="#b8bcc4" font-size="11">não feche antes de explicar cada uma</text>
+  <line x1="450" y1="170" x2="450" y2="203" stroke="#F97066" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>

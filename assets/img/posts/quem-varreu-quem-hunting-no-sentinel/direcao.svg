@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="400" rx="14" fill="#0e1013"/>
+  <text x="450" y="38" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Quem varreu quem: onde a regra olha e onde a exceção olha</text>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F97066"/></marker>
+  </defs>
+  <rect x="40" y="80" width="300" height="190" rx="12" fill="#14181d" stroke="#9C7AD2" stroke-width="2"/>
+  <text x="190" y="110" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="700">Origem (quem varre)</text>
+  <text x="190" y="132" text-anchor="middle" fill="#b8bcc4" font-size="12">EST-0002 · 192.0.2.10</text>
+  <text x="60" y="166" fill="#e8eaed" font-size="12">processo: powershell.exe</text>
+  <text x="60" y="186" fill="#e8eaed" font-size="12">conta: LOCAL SERVICE</text>
+  <text x="60" y="206" fill="#e8eaed" font-size="12">linha de comando: PSScript_{…}.ps1</text>
+  <text x="60" y="226" fill="#e8eaed" font-size="12">porta local: efêmera (65xxx)</text>
+  <text x="60" y="252" fill="#9C7AD2" font-size="12" font-weight="700">a exceção "ScannerArgs" funciona aqui</text>
+
+  <rect x="560" y="80" width="300" height="190" rx="12" fill="#14181d" stroke="#F97066" stroke-width="2"/>
+  <text x="710" y="110" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="700">Alvo (quem recebe)</text>
+  <text x="710" y="132" text-anchor="middle" fill="#b8bcc4" font-size="12">EST-0001 · 192.0.2.20</text>
+  <text x="580" y="166" fill="#e8eaed" font-size="12">processo: vazio</text>
+  <text x="580" y="186" fill="#e8eaed" font-size="12">linha de comando: vazia</text>
+  <text x="580" y="206" fill="#e8eaed" font-size="12">porta local: 445, 3389, 5985, 1433…</text>
+  <text x="580" y="226" fill="#e8eaed" font-size="12">dcount(LocalPort) &gt; 15</text>
+  <text x="580" y="252" fill="#F97066" font-size="12" font-weight="700">a regra alerta aqui</text>
+
+  <line x1="345" y1="150" x2="553" y2="150" stroke="#F97066" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="345" y1="180" x2="553" y2="180" stroke="#F97066" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="345" y1="210" x2="553" y2="210" stroke="#F97066" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="450" y="138" text-anchor="middle" fill="#b8bcc4" font-size="12">dezenas de portas</text>
+
+  <rect x="40" y="300" width="820" height="70" rx="10" fill="#14181d" stroke="#71E4D1" stroke-width="2"/>
+  <text x="450" y="330" text-anchor="middle" fill="#71E4D1" font-size="14" font-weight="700">Correção: cruzar os dois lados</text>
+  <text x="450" y="352" text-anchor="middle" fill="#e8eaed" font-size="12">descartar a janela do alvo quando a origem rodou o script de descoberta com o IP do alvo no ScannerArgs</text>
+</svg>
