@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Montserrat, Segoe UI, sans-serif">
+  <rect width="900" height="400" rx="14" fill="#0e1013"/>
+  <text x="450" y="38" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Quem enxerga o quê numa falha de login no firewall</text>
+  <g font-size="13">
+    <rect x="30" y="90" width="230" height="150" rx="10" fill="#15181d" stroke="#9C7AD2" stroke-width="2"/>
+    <text x="145" y="116" text-anchor="middle" fill="#9C7AD2" font-size="15" font-weight="700">Servidor de gerência</text>
+    <text x="145" y="140" text-anchor="middle" fill="#cfd3d8">monitoração, backup de config,</text>
+    <text x="145" y="158" text-anchor="middle" fill="#cfd3d8">inventário de rede</text>
+    <rect x="60" y="180" width="170" height="40" rx="8" fill="#0e1013" stroke="#71E4D1"/>
+    <text x="145" y="205" text-anchor="middle" fill="#71E4D1" font-size="12">agente de EDR instalado</text>
+
+    <rect x="350" y="90" width="200" height="150" rx="10" fill="#15181d" stroke="#F97066" stroke-width="2"/>
+    <text x="450" y="116" text-anchor="middle" fill="#F97066" font-size="15" font-weight="700">Firewalls</text>
+    <text x="450" y="140" text-anchor="middle" fill="#cfd3d8">interface de gerência</text>
+    <text x="450" y="158" text-anchor="middle" fill="#cfd3d8">SSH, web, API</text>
+    <rect x="380" y="180" width="140" height="40" rx="8" fill="#0e1013" stroke="#F6F183"/>
+    <text x="450" y="205" text-anchor="middle" fill="#F6F183" font-size="12">conta local admin</text>
+
+    <rect x="640" y="90" width="230" height="150" rx="10" fill="#15181d" stroke="#4BB1EA" stroke-width="2"/>
+    <text x="755" y="116" text-anchor="middle" fill="#4BB1EA" font-size="15" font-weight="700">SIEM</text>
+    <text x="755" y="140" text-anchor="middle" fill="#cfd3d8">log de sistema do firewall</text>
+    <text x="755" y="158" text-anchor="middle" fill="#cfd3d8">telemetria do EDR</text>
+    <text x="755" y="205" text-anchor="middle" fill="#e8eaed" font-size="12">regra: N falhas por minuto</text>
+
+    <g stroke-width="2" fill="none">
+      <line x1="260" y1="150" x2="345" y2="150" stroke="#9C7AD2"/>
+      <polygon points="345,150 335,145 335,155" fill="#9C7AD2" stroke="none"/>
+      <line x1="550" y1="150" x2="635" y2="150" stroke="#F97066"/>
+      <polygon points="635,150 625,145 625,155" fill="#F97066" stroke="none"/>
+      <path d="M145 240 L145 300 L755 300 L755 245" stroke="#71E4D1" stroke-dasharray="6 5"/>
+      <polygon points="755,240 750,252 760,252" fill="#71E4D1" stroke="none"/>
+    </g>
+    <text x="302" y="140" text-anchor="middle" fill="#9C7AD2" font-size="12">SSH</text>
+    <text x="592" y="140" text-anchor="middle" fill="#F97066" font-size="12">syslog</text>
+    <text x="450" y="322" text-anchor="middle" fill="#71E4D1" font-size="12">processo, pasta, processo pai, conta</text>
+    <text x="450" y="366" text-anchor="middle" fill="#cfd3d8">O firewall diz que alguém errou a senha. Só o EDR da origem diz quem foi.</text>
+  </g>
+</svg>
