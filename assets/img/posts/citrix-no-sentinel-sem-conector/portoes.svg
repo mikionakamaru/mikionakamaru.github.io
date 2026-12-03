@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="250" rx="14" fill="#0e1013"/>
+  <text x="450" y="36" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Quatro portões antes do primeiro incidente</text>
+  <line x1="80" y1="120" x2="820" y2="120" stroke="#2a2f36" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="13" fill="#e8eaed" text-anchor="middle">
+    <circle cx="140" cy="120" r="22" fill="#14181d" stroke="#71E4D1" stroke-width="3"/><text x="140" y="125" font-weight="700" fill="#71E4D1">1</text>
+    <text x="140" y="170" font-weight="700">Medir</text>
+    <text x="140" y="190" fill="#b8bcc4" font-size="12">canais, campos,</text>
+    <text x="140" y="206" fill="#b8bcc4" font-size="12">atraso, lacunas</text>
+    <circle cx="350" cy="120" r="22" fill="#14181d" stroke="#4BB1EA" stroke-width="3"/><text x="350" y="125" font-weight="700" fill="#4BB1EA">2</text>
+    <text x="350" y="170" font-weight="700">Homologar 14 dias</text>
+    <text x="350" y="190" fill="#b8bcc4" font-size="12">alerta sim,</text>
+    <text x="350" y="206" fill="#b8bcc4" font-size="12">incidente não</text>
+    <circle cx="560" cy="120" r="22" fill="#14181d" stroke="#F6F183" stroke-width="3"/><text x="560" y="125" font-weight="700" fill="#F6F183">3</text>
+    <text x="560" y="170" font-weight="700">Conferir de novo</text>
+    <text x="560" y="190" fill="#b8bcc4" font-size="12">no dia de ligar,</text>
+    <text x="560" y="206" fill="#b8bcc4" font-size="12">o ambiente mudou</text>
+    <circle cx="770" cy="120" r="22" fill="#14181d" stroke="#F97066" stroke-width="3"/><text x="770" y="125" font-weight="700" fill="#F97066">4</text>
+    <text x="770" y="170" font-weight="700">Ligar o incidente</text>
+    <text x="770" y="190" fill="#b8bcc4" font-size="12">orquestração antes,</text>
+    <text x="770" y="206" fill="#b8bcc4" font-size="12">aviso ao N1 junto</text>
+  </g>
+</svg>
