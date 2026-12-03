@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="300" rx="14" fill="#0e1013"/>
+  <text x="450" y="36" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Do notebook do dev até o alerta no SIEM</text>
+  <defs>
+    <marker id="s" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#71E4D1"/></marker>
+  </defs>
+  <rect x="25" y="80" width="150" height="110" rx="12" fill="#14181d" stroke="#9C7AD2" stroke-width="2"/>
+  <text x="100" y="112" text-anchor="middle" fill="#9C7AD2" font-size="14" font-weight="700">Agente de IA</text>
+  <text x="100" y="138" text-anchor="middle" fill="#cfd3d7" font-size="12">claude.exe, codex,</text>
+  <text x="100" y="156" text-anchor="middle" fill="#cfd3d7" font-size="12">copilot...</text>
+  <line x1="175" y1="135" x2="205" y2="135" stroke="#71E4D1" stroke-width="2" marker-end="url(#s)"/>
+  <rect x="210" y="80" width="170" height="110" rx="12" fill="#14181d" stroke="#4BB1EA" stroke-width="2"/>
+  <text x="295" y="112" text-anchor="middle" fill="#4BB1EA" font-size="14" font-weight="700">powershell.exe</text>
+  <text x="295" y="138" text-anchor="middle" fill="#cfd3d7" font-size="12">-EncodedCommand</text>
+  <text x="295" y="156" text-anchor="middle" fill="#cfd3d7" font-size="12">dHJhcHtleGl0IDF9...</text>
+  <line x1="380" y1="135" x2="410" y2="135" stroke="#71E4D1" stroke-width="2" marker-end="url(#s)"/>
+  <rect x="415" y="80" width="150" height="110" rx="12" fill="#14181d" stroke="#71E4D1" stroke-width="2"/>
+  <text x="490" y="112" text-anchor="middle" fill="#71E4D1" font-size="14" font-weight="700">EDR</text>
+  <text x="490" y="138" text-anchor="middle" fill="#cfd3d7" font-size="12">DeviceProcess</text>
+  <text x="490" y="156" text-anchor="middle" fill="#cfd3d7" font-size="12">Events</text>
+  <line x1="565" y1="135" x2="595" y2="135" stroke="#71E4D1" stroke-width="2" marker-end="url(#s)"/>
+  <rect x="600" y="80" width="130" height="110" rx="12" fill="#14181d" stroke="#F6F183" stroke-width="2"/>
+  <text x="665" y="112" text-anchor="middle" fill="#F6F183" font-size="14" font-weight="700">Regra</text>
+  <text x="665" y="138" text-anchor="middle" fill="#cfd3d7" font-size="12">decodifica e</text>
+  <text x="665" y="156" text-anchor="middle" fill="#cfd3d7" font-size="12">decide</text>
+  <line x1="730" y1="135" x2="760" y2="135" stroke="#71E4D1" stroke-width="2" marker-end="url(#s)"/>
+  <rect x="765" y="80" width="110" height="110" rx="12" fill="#3a1f24" stroke="#F97066" stroke-width="2"/>
+  <text x="820" y="125" text-anchor="middle" fill="#F97066" font-size="14" font-weight="700">Fila do</text>
+  <text x="820" y="145" text-anchor="middle" fill="#F97066" font-size="14" font-weight="700">SOC</text>
+  <text x="450" y="235" text-anchor="middle" fill="#9aa0a6" font-size="13">O formato do comando é o mesmo de um ataque com PowerShell codificado.</text>
+  <text x="450" y="258" text-anchor="middle" fill="#9aa0a6" font-size="13">Quem separa um do outro é a regra, olhando pai, caminho e o texto decodificado.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Montserrat, Segoe UI, sans-serif">
+  <rect width="900" height="420" rx="14" fill="#0e1013"/>
+  <text x="450" y="38" text-anchor="middle" fill="#e8eaed" font-size="19" font-weight="700">Três jeitos de escrever a mesma regra</text>
+  <text x="450" y="62" text-anchor="middle" fill="#9aa0a6" font-size="13">PowerShell com comando codificado (-EncodedCommand / -enc / -e)</text>
+
+  <!-- coluna 1 -->
+  <rect x="30" y="85" width="265" height="300" rx="12" fill="#151a20" stroke="#4BB1EA" stroke-width="2"/>
+  <text x="162" y="115" text-anchor="middle" fill="#4BB1EA" font-size="15" font-weight="700">1. Lista de exceção</text>
+  <text x="162" y="137" text-anchor="middle" fill="#cfd3d7" font-size="12">alerta tudo, menos o conhecido</text>
+  <rect x="55" y="155" width="215" height="44" rx="8" fill="#1f2a33"/>
+  <text x="162" y="182" text-anchor="middle" fill="#e8eaed" font-size="12">todo comando codificado</text>
+  <text x="162" y="222" text-anchor="middle" fill="#9aa0a6" font-size="18">↓</text>
+  <rect x="55" y="235" width="215" height="44" rx="8" fill="#1f2a33"/>
+  <text x="162" y="255" text-anchor="middle" fill="#e8eaed" font-size="12">menos: caminho + pai +</text>
+  <text x="162" y="271" text-anchor="middle" fill="#e8eaed" font-size="12">texto exato do script</text>
+  <text x="162" y="318" text-anchor="middle" fill="#71E4D1" font-size="12" font-weight="700">✓ o desconhecido alerta</text>
+  <text x="162" y="342" text-anchor="middle" fill="#F6F183" font-size="12">✗ barulho alto no começo</text>
+  <text x="162" y="362" text-anchor="middle" fill="#F6F183" font-size="12">✗ quebra quando o agente muda</text>
+
+  <!-- coluna 2 -->
+  <rect x="317" y="85" width="265" height="300" rx="12" fill="#151a20" stroke="#F97066" stroke-width="2"/>
+  <text x="450" y="115" text-anchor="middle" fill="#F97066" font-size="15" font-weight="700">2. Lista de indicador</text>
+  <text x="450" y="137" text-anchor="middle" fill="#cfd3d7" font-size="12">só alerta o que parece ruim</text>
+  <rect x="342" y="155" width="215" height="44" rx="8" fill="#1f2a33"/>
+  <text x="450" y="182" text-anchor="middle" fill="#e8eaed" font-size="12">todo comando codificado</text>
+  <text x="450" y="222" text-anchor="middle" fill="#9aa0a6" font-size="18">↓</text>
+  <rect x="342" y="235" width="215" height="44" rx="8" fill="#1f2a33"/>
+  <text x="450" y="255" text-anchor="middle" fill="#e8eaed" font-size="12">só se tiver iex, download,</text>
+  <text x="450" y="271" text-anchor="middle" fill="#e8eaed" font-size="12">amsi, lsass... ou pai suspeito</text>
+  <text x="450" y="318" text-anchor="middle" fill="#71E4D1" font-size="12" font-weight="700">✓ fila quase vazia</text>
+  <text x="450" y="342" text-anchor="middle" fill="#F97066" font-size="12">✗ o que não tá na lista some</text>
+  <text x="450" y="362" text-anchor="middle" fill="#F97066" font-size="12">✗ ninguém vê o que sumiu</text>
+
+  <!-- coluna 3 -->
+  <rect x="604" y="85" width="265" height="300" rx="12" fill="#151a20" stroke="#71E4D1" stroke-width="2"/>
+  <text x="737" y="115" text-anchor="middle" fill="#71E4D1" font-size="15" font-weight="700">3. Combinado</text>
+  <text x="737" y="137" text-anchor="middle" fill="#cfd3d7" font-size="12">indicador decide severidade</text>
+  <rect x="629" y="155" width="215" height="44" rx="8" fill="#1f2a33"/>
+  <text x="737" y="175" text-anchor="middle" fill="#e8eaed" font-size="12">exceção estreita (modelo 1)</text>
+  <text x="737" y="191" text-anchor="middle" fill="#e8eaed" font-size="12">pra infra e agentes conhecidos</text>
+  <text x="737" y="222" text-anchor="middle" fill="#9aa0a6" font-size="18">↓</text>
+  <rect x="629" y="235" width="102" height="44" rx="8" fill="#3a1f24"/>
+  <text x="680" y="255" text-anchor="middle" fill="#F97066" font-size="12" font-weight="700">High</text>
+  <text x="680" y="271" text-anchor="middle" fill="#e8eaed" font-size="11">com indicador</text>
+  <rect x="742" y="235" width="102" height="44" rx="8" fill="#2a2a1a"/>
+  <text x="793" y="255" text-anchor="middle" fill="#F6F183" font-size="12" font-weight="700">Medium</text>
+  <text x="793" y="271" text-anchor="middle" fill="#e8eaed" font-size="11">sem indicador</text>
+  <text x="737" y="318" text-anchor="middle" fill="#71E4D1" font-size="12" font-weight="700">✓ nada some</text>
+  <text x="737" y="342" text-anchor="middle" fill="#71E4D1" font-size="12" font-weight="700">✓ o N1 sabe o que olhar primeiro</text>
+  <text x="737" y="362" text-anchor="middle" fill="#F6F183" font-size="12">✗ exige revisar exceção</text>
+</svg>
