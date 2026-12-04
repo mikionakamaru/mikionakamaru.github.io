@@ -16,6 +16,7 @@ items:
       en: Took Citrix into Microsoft Sentinel end to end without a native connector, working out what arrived through Windows events. Built rules on Citrix events and on Defender XDR telemetry from the servers, such as published application breakout and AD reconnaissance inside the session. Validated two weeks of alerts before turning on incidents and handled noise with exceptions based on account, process and command, never on account alone.
     tags: [Sentinel, KQL, Citrix, Defender XDR, SOAR]
     destaque: false
+    artigo: /posts/citrix-no-sentinel-sem-conector/
 
   - id: farma-sentinel-ingestao-waf-cloudflare-2026
     ordem: "2026-11"   # AAAA-MM do fim do projeto, pra ordenar
