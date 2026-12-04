@@ -1,0 +1,37 @@
+<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="340" rx="16" fill="#0e1013"/>
+  <text x="450" y="34" text-anchor="middle" fill="#e8eaed" font-size="16" font-weight="700">Da nota à prioridade</text>
+
+  <rect x="30" y="64" width="190" height="130" rx="12" fill="#151a1f" stroke="#4BB1EA" stroke-width="2"/>
+  <text x="125" y="92" text-anchor="middle" fill="#4BB1EA" font-size="13" font-weight="700">1. NOTA BASE</text>
+  <text x="125" y="122" text-anchor="middle" fill="#e8eaed" font-size="13">CVSS</text>
+  <text x="125" y="146" text-anchor="middle" fill="#9aa0a6" font-size="12">Crítica, Alta, Média, Baixa</text>
+  <text x="125" y="170" text-anchor="middle" fill="#9aa0a6" font-size="12">é o ponto de partida</text>
+
+  <path d="M222 129 H258" stroke="#9aa0a6" stroke-width="2" fill="none"/>
+  <path d="M252 123 L260 129 L252 135" stroke="#9aa0a6" stroke-width="2" fill="none"/>
+
+  <rect x="262" y="64" width="380" height="130" rx="12" fill="#151a1f" stroke="#F6F183" stroke-width="2"/>
+  <text x="452" y="92" text-anchor="middle" fill="#F6F183" font-size="13" font-weight="700">2. CONTEXTO (as 5 perguntas)</text>
+  <text x="284" y="120" fill="#e8eaed" font-size="12">Alguém já explora isso de verdade?</text>
+  <text x="284" y="140" fill="#e8eaed" font-size="12">Está exposto na internet?</text>
+  <text x="284" y="160" fill="#e8eaed" font-size="12">O ativo é importante pro negócio?</text>
+  <text x="284" y="180" fill="#e8eaed" font-size="12">Tem patch ou só mitigação?</text>
+  <text x="560" y="120" fill="#e8eaed" font-size="12">E tem</text>
+  <text x="560" y="140" fill="#e8eaed" font-size="12">controle</text>
+  <text x="560" y="160" fill="#e8eaed" font-size="12">compensatório?</text>
+
+  <path d="M644 129 H680" stroke="#9aa0a6" stroke-width="2" fill="none"/>
+  <path d="M674 123 L682 129 L674 135" stroke="#9aa0a6" stroke-width="2" fill="none"/>
+
+  <rect x="684" y="64" width="186" height="130" rx="12" fill="#151a1f" stroke="#71E4D1" stroke-width="2"/>
+  <text x="777" y="92" text-anchor="middle" fill="#71E4D1" font-size="13" font-weight="700">3. PRIORIDADE</text>
+  <text x="777" y="122" text-anchor="middle" fill="#e8eaed" font-size="13">Urgente, Alta,</text>
+  <text x="777" y="144" text-anchor="middle" fill="#e8eaed" font-size="13">Normal, Baixa</text>
+  <text x="777" y="170" text-anchor="middle" fill="#9aa0a6" font-size="12">e um prazo (SLA)</text>
+
+  <rect x="30" y="222" width="840" height="86" rx="12" fill="#151a1f" stroke="#F97066" stroke-width="2"/>
+  <text x="450" y="250" text-anchor="middle" fill="#F97066" font-size="13" font-weight="700">O que mais engana</text>
+  <text x="450" y="276" text-anchor="middle" fill="#e8eaed" font-size="13">Nota 9.8 num servidor isolado e sem exploração conhecida pode esperar a janela.</text>
+  <text x="450" y="296" text-anchor="middle" fill="#e8eaed" font-size="13">Nota 7.5 explorada ativamente num servidor exposto não espera.</text>
+</svg>

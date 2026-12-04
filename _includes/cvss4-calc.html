@@ -1,0 +1,23 @@
+<style>
+#cvss4-calc{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#cvss4-calc .cvss-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#cvss4-calc .cvss-vector{background:#0e1013;color:#71E4D1;padding:8px 10px;border-radius:8px;font-size:12px;word-break:break-all;flex:1 1 260px}
+#cvss4-calc .cvss-score{display:flex;align-items:baseline;gap:8px}
+#cvss4-calc .cvss-num{font-size:36px;font-weight:700;line-height:1}
+#cvss4-calc .cvss-sev{font-size:15px;font-weight:700}
+#cvss4-calc .cvss-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+#cvss4-calc .cvss-band{border:1px solid #2a2f36;border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;opacity:.55}
+#cvss4-calc .cvss-band span{display:block;color:#9aa0a6}
+#cvss4-calc .cvss-band.on{opacity:1;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+#cvss4-calc .cvss-row{margin-bottom:10px}
+#cvss4-calc .cvss-label{color:#9aa0a6;font-size:12px;margin-bottom:4px}
+#cvss4-calc .cvss-opts{display:flex;flex-wrap:wrap;gap:6px}
+#cvss4-calc button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#cvss4-calc button:hover{border-color:#4BB1EA}
+#cvss4-calc .cvss-opts button.on{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#cvss4-calc .cvss-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;border-top:1px solid #2a2f36;padding-top:12px}
+#cvss4-calc .cvss-preset{color:#4BB1EA}
+@media (max-width:520px){#cvss4-calc .cvss-bands{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div id="cvss4-calc" aria-label="Calculadora de CVSS 4.0"></div>
+<script src="{{ '/assets/js/cvss4-calc.js' | relative_url }}" defer></script>
