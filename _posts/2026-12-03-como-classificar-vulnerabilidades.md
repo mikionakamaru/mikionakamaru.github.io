@@ -1,7 +1,7 @@
 ---
 title: "Como classificar vulnerabilidades sem se perder na nota CVSS"
 description: "A nota CVSS é só o começo. Veja como juntar exploração, exposição e criticidade do ativo pra decidir o que corrigir primeiro, com KQL no Defender."
-date: 2026-12-09 09:00:00 -0300
+date: 2026-12-03 22:30:00 -0300
 categories: [Na prática, Defender]
 tags: [vulnerability-management, cvss, defender, kql, priorizacao, iniciantes]
 media_subpath: /assets/img/posts/como-classificar-vulnerabilidades
