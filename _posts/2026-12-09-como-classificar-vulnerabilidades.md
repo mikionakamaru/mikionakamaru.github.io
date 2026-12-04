@@ -5,6 +5,9 @@ date: 2026-12-09 09:00:00 -0300
 categories: [Na prática, Defender]
 tags: [vulnerability-management, cvss, defender, kql, priorizacao, iniciantes]
 media_subpath: /assets/img/posts/como-classificar-vulnerabilidades
+image:
+  path: capa.webp
+  alt: "Recrutador de terno numa videochamada pergunta como você classifica Vulnerability Management, e o analista trava (imagem ilustrativa gerada por IA)"
 ---
 
 O recrutador pergunta: "Como você classifica vulnerabilidades?". Você faz isso todo dia. Faz até dormindo. E na hora a cabeça dá tela azul, porque no automático a gente guarda o resultado e esquece o caminho.
