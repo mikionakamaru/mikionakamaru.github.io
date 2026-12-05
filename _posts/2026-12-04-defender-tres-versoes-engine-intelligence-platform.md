@@ -164,7 +164,7 @@ Uma ressalva: essa avaliação não é em tempo real. Ela é atualizada algumas 
 
 A vacina e o engine chegam juntos, por qualquer fonte da ordem de atualização da máquina. Testar fonte por fonte é o caminho mais rápido pra achar a que quebrou. Mostrei como em [Defender sem atualizar: o fallback de assinatura que existe na política e não acontece na máquina](/posts/defender-sem-atualizar-fallback-de-assinatura/), com os scripts de detecção e remediação pro Intune.
 
-A plataforma segue os canais normais de atualização do Windows: Windows Update, WSUS, ConfigMgr ou o catálogo do Microsoft Update. Um detalhe que pega muita gente no ConfigMgr: quando a Microsoft passou a publicar a plataforma por esses canais, ela saiu na classificação **Definition Updates**. Então a regra automática (ADR) que aprova a vacina pode trazer a plataforma junto. Vale abrir o grupo de updates da regra e conferir quais KBs estão lá dentro, em vez de confiar no nome da regra.
+A plataforma chega pelos canais de atualização do Windows (Windows Update, WSUS, ConfigMgr, catálogo do Microsoft Update), pela fonte de security intelligence da Microsoft (o antigo MMPC) e por pasta compartilhada. Um detalhe que pega muita gente no ConfigMgr: quando a Microsoft passou a publicar a plataforma por esses canais, ela saiu na classificação **Definition Updates**. Então a regra automática (ADR) que aprova a vacina pode trazer a plataforma junto. Vale abrir o grupo de updates da regra e conferir quais KBs estão lá dentro, em vez de confiar no nome da regra.
 
 > Regra chamada "Engine" não garante que atualiza o engine. Abra o grupo de updates e leia os KBs.
 {: .prompt-info }
@@ -188,7 +188,7 @@ Em vez de "qual a versão?", pergunte **"há quantos dias essa vacina foi public
 Duas: a security intelligence e o engine. A plataforma vem no KB4052623.
 
 **A remediação que força a vacina também atualiza a plataforma?**
-Não. `Update-MpSignature` traz a security intelligence e, no ciclo mensal, o engine que vem junto. A plataforma segue pelo KB4052623.
+Não conte com isso. A remediação mede só a idade da vacina, e é isso que ela corrige. A plataforma tem pacote próprio, o KB4052623, e precisa ser acompanhada pela versão.
 
 **Atualizar a vacina atualiza o Windows?**
 Não. Nenhuma das três peças mexe em patch do sistema operacional.
