@@ -1,7 +1,7 @@
 ---
 title: "Engine, intelligence e platform: as três versões do Defender que ninguém explica"
 description: "O que é cada versão do painel de saúde do Microsoft Defender Antivirus, por onde cada uma chega e como saber se a máquina tá atrasada de verdade."
-date: 2026-12-07 09:00:00 -0300
+date: 2026-12-04 20:30:00 -0300
 categories: [Na prática, Defender]
 tags: [defender for endpoint, defender antivirus, configuration manager, intune, kql, powershell]
 media_subpath: /assets/img/posts/defender-tres-versoes-engine-intelligence-platform
