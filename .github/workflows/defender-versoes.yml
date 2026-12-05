@@ -1,0 +1,47 @@
+# Busca todo dia as versoes mais recentes do Microsoft Defender Antivirus
+# (security intelligence, engine e platform) na pagina da Microsoft e grava
+# em _data/defender_versoes.json. Usado pelo decodificador de versoes do post
+# defender-tres-versoes-engine-intelligence-platform. So faz commit se mudou,
+# e nesse caso dispara o deploy do site.
+name: "Versões do Defender"
+
+on:
+  schedule:
+    - cron: "30 11 * * *"   # 08:30 em Brasilia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: "defender-versoes"
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ler a pagina da Microsoft
+        run: python3 tools/atualizar_defender_versoes.py
+
+      - name: Commitar se mudou e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _data/defender_versoes.json; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/defender_versoes.json
+          git commit -m "dados: versões do Defender ($(jq -r .intelligence _data/defender_versoes.json))"
+          git push
+          gh workflow run pages-deploy.yml --ref main

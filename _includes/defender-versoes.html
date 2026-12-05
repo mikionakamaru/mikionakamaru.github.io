@@ -1,0 +1,37 @@
+<style>
+#defender-versoes{background:#0f1f1c;border:1px solid rgba(113,228,209,.45);border-radius:16px;padding:20px 18px;margin:24px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px;box-shadow:0 0 0 4px rgba(113,228,209,.06)}
+#defender-versoes .dv-selo{display:inline-block;background:rgba(113,228,209,.14);color:#71E4D1;border:1px solid rgba(113,228,209,.4);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+#defender-versoes .dv-tit{font-weight:700;font-size:16px;margin-bottom:4px}
+#defender-versoes .dv-sub{color:#9aa0a6;font-size:12px;margin-bottom:12px}
+#defender-versoes .dv-bloco{border-top:1px solid rgba(113,228,209,.2);padding-top:12px;margin-top:12px}
+#defender-versoes .dv-label{color:#9aa0a6;font-size:12px;margin-bottom:4px}
+#defender-versoes textarea,#defender-versoes input,#defender-versoes select{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
+#defender-versoes textarea{width:100%;min-height:110px;font-family:Consolas,"Courier New",monospace;font-size:12px}
+#defender-versoes .dv-ref{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#defender-versoes .dv-ref input{width:100%}
+#defender-versoes .dv-linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+#defender-versoes .dv-linha input{width:70px}
+#defender-versoes button{background:#0e1013;color:#4BB1EA;border:1px solid #2a2f36;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#defender-versoes button:hover{border-color:#71E4D1}
+#defender-versoes table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+#defender-versoes th,#defender-versoes td{border:1px solid #2a2f36;padding:7px 8px;text-align:left;vertical-align:top}
+#defender-versoes th{color:#71E4D1;background:#0e1013}
+#defender-versoes td{background:rgba(14,16,19,.55)}
+#defender-versoes .ok{color:#71E4D1;font-weight:700}
+#defender-versoes .atencao{color:#F6F183;font-weight:700}
+#defender-versoes .ruim{color:#F97066;font-weight:700}
+#defender-versoes .nd{color:#9aa0a6}
+#defender-versoes .dv-reguas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#defender-versoes .dv-regua{background:#0e1013;border:1px solid #2a2f36;border-radius:10px;padding:10px;text-align:center}
+#defender-versoes .dv-regua b{display:block;font-size:18px;margin-top:4px}
+#defender-versoes a{color:#4BB1EA}
+@media (max-width:560px){#defender-versoes .dv-ref,#defender-versoes .dv-reguas{grid-template-columns:1fr}}
+</style>
+<div id="defender-versoes"
+     data-intelligence="{{ site.data.defender_versoes.intelligence }}"
+     data-engine="{{ site.data.defender_versoes.engine }}"
+     data-platform="{{ site.data.defender_versoes.platform }}"
+     data-publicada="{{ site.data.defender_versoes.publicada_utc }}"
+     data-fonte="{{ site.data.defender_versoes.fonte }}"
+     aria-label="Decodificador de versões do Microsoft Defender Antivirus"></div>
+<script src="{{ '/assets/js/defender-versoes.js' | relative_url }}" defer></script>
