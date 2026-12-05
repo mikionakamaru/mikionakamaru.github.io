@@ -5,6 +5,9 @@ date: 2026-12-04 20:30:00 -0300
 categories: [Na prática, Defender]
 tags: [defender for endpoint, defender antivirus, configuration manager, intune, kql, powershell]
 media_subpath: /assets/img/posts/defender-tres-versoes-engine-intelligence-platform
+image:
+  path: capa.webp
+  alt: "Escudo azul sorridente recebendo uma vacina de uma enfermeira, com um motor brilhando no peito e uma armadura roxa nova numa arara ao lado, entregue numa caixa separada (imagem ilustrativa gerada por IA)"
 ---
 
 Alguém abre o painel de saúde do Defender, vê três números de versão e uma barra gigante chamada "Other". Dois minutos depois chega a pergunta: "o parque tá desatualizado?". Ninguém sabe responder direito, porque ninguém nunca explicou que aquilo são três coisas diferentes.
