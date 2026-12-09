@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Montserrat, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Cadeia do iis2bleed</title>
+  <desc id="d">Um request HTTP/2 com vários intervalos faz o HTTP.sys ler além do fim de um arquivo em cache. No IIS isso devolve o web.config. Se o web.config tem machineKey fixa, o atacante forja ViewState e executa comando. Sem machineKey fixa, o estrago para no vazamento.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8b0bb"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F97066"/></marker>
+  </defs>
+  <rect width="900" height="380" rx="14" fill="#0e1013"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="17" font-weight="700">Do request ao comando: onde a nota "Important" esconde o resto</text>
+
+  <g font-size="13" fill="#e6e6e6" text-anchor="middle">
+    <rect x="30" y="80" width="180" height="96" rx="8" fill="#16191f" stroke="#4BB1EA" stroke-width="1.6"/>
+    <text x="120" y="108" font-weight="700">1. Request HTTP/2</text>
+    <text x="120" y="130" fill="#a8b0bb" font-size="11">sem autenticação</text>
+    <text x="120" y="147" fill="#a8b0bb" font-size="11">vários intervalos (Range)</text>
+    <text x="120" y="164" fill="#a8b0bb" font-size="11">um deles aberto</text>
+
+    <rect x="250" y="80" width="180" height="96" rx="8" fill="#16191f" stroke="#F6F183" stroke-width="1.6"/>
+    <text x="340" y="108" font-weight="700">2. Over-read</text>
+    <text x="340" y="130" fill="#a8b0bb" font-size="11">o HTTP.sys lê além</text>
+    <text x="340" y="147" fill="#a8b0bb" font-size="11">do fim do arquivo</text>
+    <text x="340" y="164" fill="#a8b0bb" font-size="11">que está em cache</text>
+
+    <rect x="470" y="80" width="180" height="96" rx="8" fill="#16191f" stroke="#F97066" stroke-width="1.8"/>
+    <text x="560" y="108" font-weight="700">3. web.config vaza</text>
+    <text x="560" y="130" fill="#a8b0bb" font-size="11">connection strings,</text>
+    <text x="560" y="147" fill="#a8b0bb" font-size="11">segredos e, se houver,</text>
+    <text x="560" y="164" fill="#a8b0bb" font-size="11">a machineKey</text>
+
+    <rect x="690" y="80" width="180" height="96" rx="8" fill="#16191f" stroke="#F97066" stroke-width="2.2"/>
+    <text x="780" y="108" font-weight="700">4. Execução</text>
+    <text x="780" y="130" fill="#a8b0bb" font-size="11">com a machineKey,</text>
+    <text x="780" y="147" fill="#a8b0bb" font-size="11">ViewState forjado</text>
+    <text x="780" y="164" fill="#a8b0bb" font-size="11">vira comando no servidor</text>
+  </g>
+
+  <line x1="212" y1="128" x2="246" y2="128" stroke="#a8b0bb" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="432" y1="128" x2="466" y2="128" stroke="#a8b0bb" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="652" y1="128" x2="686" y2="128" stroke="#F97066" stroke-width="2" marker-end="url(#c)"/>
+
+  <rect x="30" y="212" width="400" height="70" rx="8" fill="#141a1d" stroke="#71E4D1" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="50" y="240" fill="#71E4D1" font-size="13" font-weight="700">O que a Microsoft classifica</text>
+  <text x="50" y="262" fill="#e6e6e6" font-size="12">Information Disclosure, Important, passos 1 a 3</text>
+
+  <rect x="470" y="212" width="400" height="70" rx="8" fill="#1d1416" stroke="#F97066" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="490" y="240" fill="#F97066" font-size="13" font-weight="700">O que o pesquisador demonstra</text>
+  <text x="490" y="262" fill="#e6e6e6" font-size="12">a cadeia inteira, quando existe machineKey fixa</text>
+
+  <text x="30" y="322" fill="#a8b0bb" font-size="12">Sem machineKey fixa no web.config, a cadeia para no passo 3. Ainda é ruim (segredos vazam), mas não é RCE.</text>
+  <text x="30" y="344" fill="#a8b0bb" font-size="12">Resposta vinda do cache de fragmentos do kernel pode derrubar o host em vez de vazar memória.</text>
+</svg>

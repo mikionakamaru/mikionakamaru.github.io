@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="Montserrat, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Funil de exposição</title>
+  <desc id="d">Da lista de todos os dispositivos sem o patch até a lista de prioridade: tira estação, separa servidor, confirma IIS servindo pelo processo w3wp e ordena por app pool e exposição. O inventário de software pega uma parte e deixa servidores de fora.</desc>
+  <rect width="900" height="470" rx="14" fill="#0e1013"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="17" font-weight="700">Da lista do Defender à lista que importa</text>
+
+  <g font-size="13" fill="#0e1013" text-anchor="middle" font-weight="700">
+    <path d="M90 70 L810 70 L770 130 L130 130 Z" fill="#4BB1EA"/>
+    <text x="450" y="98">Todo dispositivo sem o KB</text>
+    <text x="450" y="117" font-size="11" font-weight="400">estação, servidor, VDI: tudo aparece</text>
+
+    <path d="M135 140 L765 140 L725 200 L175 200 Z" fill="#9C7AD2"/>
+    <text x="450" y="168">Só servidor</text>
+    <text x="450" y="187" font-size="11" font-weight="400">OSPlatform startswith "WindowsServer"</text>
+
+    <path d="M180 210 L720 210 L680 270 L220 270 Z" fill="#71E4D1"/>
+    <text x="450" y="238">IIS servindo de verdade</text>
+    <text x="450" y="257" font-size="11" font-weight="400">w3wp.exe rodou nos últimos 30 dias</text>
+
+    <path d="M225 280 L675 280 L635 340 L265 340 Z" fill="#F6F183"/>
+    <text x="450" y="308">Perfil do RCE ou exposto</text>
+    <text x="450" y="327" font-size="11" font-weight="400">app pool, machineKey, publicação</text>
+
+    <path d="M270 350 L630 350 L600 400 L300 400 Z" fill="#F97066"/>
+    <text x="450" y="381">Patch hoje</text>
+  </g>
+
+  <g font-size="11" fill="#a8b0bb">
+    <line x1="705" y1="240" x2="755" y2="240" stroke="#F97066" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="762" y="230" fill="#F97066" font-weight="700">Inventário</text>
+    <text x="762" y="245">pega IIS Express,</text>
+    <text x="762" y="259">URL Rewrite...</text>
+    <text x="762" y="273">e esquece servidor</text>
+  </g>
+
+  <text x="30" y="440" fill="#a8b0bb" font-size="12">Cada degrau usa um dado diferente. O inventário de software, sozinho, erra pros dois lados.</text>
+</svg>

@@ -1,0 +1,27 @@
+<style>
+#iis-triador{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#iis-triador .it-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+#iis-triador .it-step{position:relative;border:1px solid #2a2f36;border-radius:10px;padding:10px 8px;text-align:center;font-size:12px;color:#9aa0a6;background:#0e1013;opacity:.45;transition:opacity .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+#iis-triador .it-step strong{display:block;color:#e8eaed;font-size:13px;margin-bottom:2px}
+#iis-triador .it-step.on{opacity:1;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 18px -6px var(--c);transform:translateY(-2px)}
+#iis-triador .it-step.maybe{opacity:.85;border-color:var(--c);border-style:dashed}
+#iis-triador .it-step.on::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:2px;border-radius:2px;background:var(--c);animation:it-pulse 1.6s ease-in-out infinite}
+@keyframes it-pulse{0%,100%{opacity:.25;transform:scaleX(.4)}50%{opacity:1;transform:scaleX(1)}}
+#iis-triador .it-row{margin-bottom:10px}
+#iis-triador .it-label{color:#9aa0a6;font-size:12px;margin-bottom:4px}
+#iis-triador .it-opts{display:flex;flex-wrap:wrap;gap:6px}
+#iis-triador button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#iis-triador button:hover{border-color:#4BB1EA}
+#iis-triador .it-opts button.on{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#iis-triador .it-out{border:1px solid var(--c,#2a2f36);border-left-width:5px;border-radius:10px;padding:12px 14px;margin-top:14px;background:#0e1013;transition:border-color .35s ease}
+#iis-triador .it-faixa{font-size:20px;font-weight:700;color:var(--c,#e8eaed)}
+#iis-triador .it-out p{margin:6px 0 0}
+#iis-triador .it-out ul{margin:8px 0 0;padding-left:18px}
+#iis-triador .it-out li{margin:3px 0}
+#iis-triador .it-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;border-top:1px solid #2a2f36;padding-top:12px}
+#iis-triador .it-preset{color:#4BB1EA}
+@media (max-width:520px){#iis-triador .it-chain{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){#iis-triador *,#iis-triador *::after{animation:none!important;transition:none!important}}
+</style>
+<div id="iis-triador" aria-label="Triador de prioridade para servidor IIS"></div>
+<script src="{{ '/assets/js/iis-triador.js' | relative_url }}" defer></script>
