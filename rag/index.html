@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f1c">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Uma demonstração educativa sobre QR Codes, confiança, phishing e acesso excessivo em sistemas de IA.">
+  <title>Você confiou sem verificar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0a0f1c;
+      --navy-deep: #050914;
+      --card: #111a2e;
+      --card-soft: rgba(17, 26, 46, 0.76);
+      --line: #1e2b45;
+      --cyan: #38e1c4;
+      --cyan-dim: #1f7d70;
+      --amber: #f5a623;
+      --amber-soft: #ffcf7a;
+      --text: #e8eef7;
+      --muted: #8a9ab4;
+      --red: #ff6b6b;
+      --red-soft: rgba(255, 107, 107, 0.10);
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-background {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(90deg, rgba(5, 9, 20, 0.96) 0%, rgba(5, 9, 20, 0.91) 42%, rgba(10, 15, 28, 0.76) 72%, rgba(5, 9, 20, 0.90) 100%),
+        linear-gradient(180deg, rgba(10, 15, 28, 0.48) 0%, rgba(10, 15, 28, 0.90) 68%, rgba(5, 9, 20, 0.99) 100%),
+        none center / cover no-repeat,
+        radial-gradient(900px 600px at 72% 15%, #16233f 0%, transparent 64%),
+        var(--navy);
+    }
+
+    .page-background::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 4px;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+
+    .page-background::after {
+      content: "";
+      position: absolute;
+      top: 32%;
+      right: 20%;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(255, 45, 60, 0.13);
+      filter: blur(92px);
+      pointer-events: none;
+    }
+
+    .shell {
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .hero-content {
+      width: min(100%, 760px);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.58);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.52); }
+      70% { box-shadow: 0 0 0 13px rgba(255, 107, 107, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+    }
+
+    h1 {
+      max-width: 730px;
+      margin-bottom: 22px;
+      font-size: clamp(38px, 7vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+    }
+
+    h1 .accent {
+      color: var(--amber);
+    }
+
+    .lede {
+      max-width: 715px;
+      margin-bottom: 30px;
+      color: var(--text);
+      font-size: clamp(17px, 2.3vw, 21px);
+      line-height: 1.65;
+    }
+
+    .lede .soft {
+      color: var(--muted);
+    }
+
+    .event-log {
+      width: min(100%, 650px);
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(17, 26, 46, 0.72);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(7px);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .log-key {
+      color: var(--cyan-dim);
+    }
+
+    .log-value {
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .log-value.warning {
+      color: var(--red);
+    }
+
+    .scroll-cue {
+      display: inline-block;
+      margin-top: 34px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .scroll-cue:hover,
+    .scroll-cue:focus-visible {
+      color: var(--cyan);
+    }
+
+    .content {
+      padding: 34px 0 90px;
+    }
+
+    .section {
+      margin-bottom: 72px;
+      scroll-margin-top: 32px;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      max-width: 790px;
+      margin-bottom: 18px;
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .section-copy {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .section-copy strong {
+      color: var(--text);
+    }
+
+    .count-box {
+      max-width: 650px;
+      margin-top: 28px;
+      padding: 18px 20px;
+      border: 1px solid var(--cyan-dim);
+      border-radius: 12px;
+      background: rgba(56, 225, 196, 0.06);
+      text-align: center;
+    }
+
+    .count-box.hidden {
+      display: none;
+    }
+
+    .count-number {
+      display: block;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .count-label {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .safe-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 790px;
+      margin-top: 24px;
+      padding: 15px 16px;
+      border: 1px dashed var(--cyan-dim);
+      border-radius: 10px;
+      background: rgba(56, 225, 196, 0.06);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .safe-notice svg {
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .parallel-box {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(17, 26, 46, 0.91), rgba(10, 15, 28, 0.82));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .parallel-box::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -110px;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: rgba(56, 225, 196, 0.07);
+      filter: blur(20px);
+    }
+
+    .comparison-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 13px;
+      margin-top: 26px;
+      list-style: none;
+    }
+
+    .comparison-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .comparison-list li::before {
+      content: ">";
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .comparison-list strong {
+      color: var(--text);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .card {
+      min-height: 255px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card-soft);
+      backdrop-filter: blur(7px);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan-dim);
+      background: rgba(17, 26, 46, 0.91);
+    }
+
+    .card-index {
+      display: block;
+      margin-bottom: 26px;
+      color: var(--cyan-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 22px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .pattern {
+      padding: clamp(30px, 5vw, 52px);
+      border: 1px solid rgba(245, 166, 35, 0.40);
+      border-radius: 18px;
+      background: rgba(245, 166, 35, 0.06);
+    }
+
+    .pattern h2 {
+      margin-bottom: 14px;
+    }
+
+    .formula {
+      margin-top: 26px;
+      color: var(--amber-soft);
+      font-family: var(--mono);
+      font-size: clamp(17px, 3vw, 26px);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      max-width: 880px;
+      margin-top: 28px;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 13px 15px 13px 42px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .checklist li::before {
+      content: "?";
+      position: absolute;
+      left: 12px;
+      top: 13px;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .final-question {
+      padding: clamp(38px, 7vw, 72px) 0;
+      text-align: center;
+    }
+
+    .final-question h2 {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      font-size: clamp(38px, 7vw, 76px);
+    }
+
+    .final-question p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(17px, 2.4vw, 21px);
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    .terminal-line {
+      display: block;
+      color: var(--amber);
+    }
+
+    .terminal-line + .terminal-line {
+      margin-top: 5px;
+      color: var(--cyan);
+    }
+
+    .talk-name {
+      display: block;
+      margin-top: 16px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .stack {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+    }
+
+    .author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .author-name {
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .linkedin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 9px 12px;
+      border: 1px solid var(--cyan-dim);
+      border-radius: 9px;
+      color: var(--cyan);
+      background: rgba(56, 225, 196, 0.05);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .linkedin-link:hover {
+      color: var(--text);
+      border-color: var(--cyan);
+      background: rgba(56, 225, 196, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .linkedin-link:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .linkedin-link svg {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 850px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .shell {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .hero {
+        align-items: flex-end;
+        min-height: 100svh;
+        padding: 46px 0;
+      }
+
+      .page-background {
+        background-position: 63% center;
+      }
+
+      .event-log {
+        padding: 15px;
+        font-size: 12px;
+      }
+
+      .log-row {
+        grid-template-columns: 92px 1fr;
+        gap: 8px;
+      }
+
+      .content {
+        padding-top: 18px;
+      }
+
+      .section {
+        margin-bottom: 58px;
+      }
+
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .author {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .linkedin-link {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .status-dot {
+        animation: none;
+      }
+
+      .card {
+        transition: none;
+      }
+    }
+
+    .paper { display:grid; gap:16px; margin:24px 0; }
+    .paper img { width:100%; height:auto; border-radius:10px; display:block; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    .news { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:14px; }
+    .news li { display:flex; flex-direction:column; gap:4px; padding:14px 16px; border:1px solid rgba(255,255,255,.12); border-radius:10px; }
+    .news a { font-weight:600; color:inherit; text-decoration:underline; text-underline-offset:3px; }
+    .news span, .sources { font-size:.9rem; opacity:.75; }
+    .sources a { color:inherit; }
+    .cta { display:inline-block; padding:12px 18px; border-radius:999px; border:1px solid currentColor; color:inherit; font-weight:600; text-decoration:none; }
+    footer a { color:inherit; }
+  </style>
+</head>
+<body>
+  <div class="page-background" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="shell">
+      <div class="hero-content">
+        <div class="tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          acesso concedido
+        </div>
+
+        <h1>Você confiou <span class="accent">sem verificar.</span></h1>
+
+        <p class="lede">
+          Você escaneou um QR Code sem saber exatamente para onde ele levava.
+          Funcionou. <span class="soft">Mas poderia ter apontado para outro destino.</span>
+          É assim que muitos ataques começam.
+        </p>
+
+        <div class="event-log" role="group" aria-label="Resumo da interação">
+          <div class="log-row">
+            <span class="log-key">evento</span>
+            <span class="log-value">QR escaneado · TDC Porto Alegre</span>
+          </div>
+          <div class="log-row">
+            <span class="log-key">origem</span>
+            <span class="log-value warning">não validada</span>
+          </div>
+          <div class="log-row">
+            <span class="log-key">decisão</span>
+            <span class="log-value warning">confiança implícita</span>
+          </div>
+          <div class="log-row">
+            <span class="log-key">resultado</span>
+            <span class="log-value">acesso concedido</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#revelacao">[ continuar leitura ↓ ]</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell content">
+    <section class="section" id="revelacao">
+      <p class="eyebrow">// a demonstração</p>
+      <h2>Isso poderia ter sido quishing.</h2>
+      <p class="section-copy">
+        Quishing é phishing por QR Code. O código esconde o endereço de destino até a leitura.
+        A curiosidade, a urgência ou a promessa de alguma vantagem fazem o resto.
+        <strong>Nesta demonstração, nenhum login, e-mail ou dado pessoal foi solicitado ou armazenado.</strong>
+      </p>
+
+      <p class="section-copy">
+        <strong>Pode ficar tranquilo: você está no lugar certo.</strong> Este link é também o material de apoio da palestra
+        "Seu RAG tem mais acesso que o CISO", no TDC Porto Alegre. Role a página: estão aqui as perguntas, o caso real,
+        o jornal com as fontes de cada notícia e a leitura recomendada.
+      </p>
+
+      <div class="count-box hidden" id="countBox" aria-live="polite">
+        <span class="count-number" id="countNumber">0</span>
+        <span class="count-label" id="countLabel">acessos registrados nesta demonstração</span>
+      </div>
+
+      <div class="safe-notice">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>Esta página registra apenas uma contagem agregada de acessos, quando o serviço de contador está disponível. Nenhuma identificação pessoal é enviada pelo código da página.</span>
+      </div>
+    </section>
+
+    <section class="section parallel-box">
+      <p class="eyebrow">// agora leve isso para a IA</p>
+      <h2>O problema não é o QR Code. É confiar antes de validar.</h2>
+      <p class="section-copy">
+        O mesmo padrão aparece nos sistemas de IA. A diferença é a escala.
+        Uma pessoa pode abrir um link. Um agente pode consultar dados, usar credenciais e executar ações em segundos.
+      </p>
+
+      <ul class="comparison-list">
+        <li><span>Um <strong>usuário</strong> confia em um link.</span></li>
+        <li><span>Um <strong>agente</strong> confia em uma instrução.</span></li>
+        <li><span>Um <strong>RAG</strong> assume que todo documento encontrado pode ser utilizado.</span></li>
+        <li><span>Um <strong>workflow</strong> assume que toda ação solicitada deve ser executada.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">// caso real · outubro de 2026</p>
+      <h2>Ninguém arrombou a porta. Uma chave esquecida abriu.</h2>
+      <p class="section-copy">
+        O LiteLLM é um gateway que conecta aplicações a vários modelos de IA.
+        Em outubro, uma versão com malware saiu pelo pipeline oficial do projeto.
+        A análise de causa raiz publicada pelo próprio LiteLLM mostra uma corrente de acessos que ninguém revisou.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-index">01 / maio</span>
+          <h3>Chave esquecida</h3>
+          <p>
+            Uma chave mestra foi parar num repositório público. O commit foi apagado. A chave nunca foi revogada.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">02 / 10 de outubro</span>
+          <h3>Token de dono</h3>
+          <p>
+            Com essa chave, a API de agentes devolveu o token de alguém com perfil de owner da organização no GitHub.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">03 / 21 de outubro</span>
+          <h3>Pipeline oficial</h3>
+          <p>
+            Com privilégio de dono, a trava de release foi forçada e a versão 1.107.0 saiu com um ladrão de credenciais.
+          </p>
+        </article>
+      </div>
+      <p class="section-copy">
+        Troque "token de owner" por "a conta de serviço do seu RAG". É a mesma história.
+      </p>
+      <p class="sources">Fontes:
+        <a href="https://aicybr.com/blog/litellm-1-107-0-supply-chain-attack-root-cause-response" target="_blank" rel="noopener">análise de causa raiz (aicybr)</a> ·
+        <a href="https://www.csoonline.com/article/4239033/litellm-release-pipeline-hacked-to-distribute-credential-stealing-malware.html" target="_blank" rel="noopener">CSO Online</a>
+      </p>
+    </section>
+
+    <section class="section" id="jornal">
+      <p class="eyebrow">// o diário do rag · edição de 10/12/2026</p>
+      <h2>As notícias que apareceram na palestra.</h2>
+      <p class="section-copy">Toque na imagem pra abrir em tamanho grande. Embaixo, cada notícia com o link pra ler mais na fonte.</p>
+      <div class="paper">
+        <a href="jornal-capa.jpg" target="_blank" rel="noopener"><img src="jornal-capa.jpg" alt="Capa do jornal O Diário do RAG, edição especial TDC Porto Alegre" loading="lazy"></a>
+        <a href="jornal-caderno-b.jpg" target="_blank" rel="noopener"><img src="jornal-caderno-b.jpg" alt="Caderno B do jornal O Diário do RAG: crônica policial e classificados" loading="lazy"></a>
+      </div>
+      <ul class="news">
+        <li><a href="https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/" target="_blank" rel="noopener">Copilot obedece e-mail que ninguém abriu</a><span>ReLeak, da Cato. Três cadeias zero-click no Microsoft 365 Copilot, já corrigidas no serviço.</span></li>
+        <li><a href="https://spring.io/security/CVE-2026-59417" target="_blank" rel="noopener">Spring AI serve a resposta de um usuário pro outro</a><span>CVE-2026-59417, cache semântico com Redis. Corrigida na 2.0.3.</span></li>
+        <li><a href="https://www.vulncheck.com/advisories/langchain4j-before-1.5.4-beta11-1.11.12-beta19-1.19.4-beta29-and-1.23.0-beta33-metadata-filter-injection" target="_blank" rel="noopener">LangChain4j deixa o vizinho ler seus documentos</a><span>CVE-2026-145153, injeção no filtro de metadado.</span></li>
+        <li><a href="https://www.ibm.com/support/pages/node/7297616" target="_blank" rel="noopener">Langflow troca 29 fechaduras de uma vez</a><span>Boletim da IBM, correção na 1.13.1.</span></li>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-142197" target="_blank" rel="noopener">LlamaIndex manda sua chave pro endereço errado</a><span>CVE-2026-142197, barra invertida na URL.</span></li>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-147808" target="_blank" rel="noopener">RAGFlow: um tenant lê a busca do outro</a><span>CVE-2026-147808, publicada em 09/12.</span></li>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-129157" target="_blank" rel="noopener">ragent: trace do RAG aberto pra qualquer logado</a><span>CVE-2026-129157.</span></li>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-125326" target="_blank" rel="noopener">pgEdge: mensagem de erro entrega parte da chave do LLM</a><span>CVE-2026-125326, corrigida na 2.0.0.</span></li>
+        <li><a href="https://orca.security/resources/blog/vector-database-security-risks/" target="_blank" rel="noopener">Banco vetorial aberto na internet, sem senha</a><span>Pesquisa da Orca Security, maio de 2026.</span></li>
+        <li><a href="https://venturebeat.com/security/microsoft-salesforce-copilot-agentforce-prompt-injection-cve-agent-remediation-playbook" target="_blank" rel="noopener">Formulário do SharePoint sequestra o agente</a><span>ShareLeak no Copilot Studio (CVE-2026-21520), pela VentureBeat.</span></li>
+        <li><a href="https://blog.google/security/prompt-injections-web/" target="_blank" rel="noopener">Prompt injection na web cresce 32%</a><span>Medição do Google, de nov/2025 a fev/2026.</span></li>
+        <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50691" target="_blank" rel="noopener">Copilot CVE-2026-50691 corrigida no serviço</a><span>Microsoft Security Response Center.</span></li>
+        <li><a href="https://mc.merill.net/message/MC1395311" target="_blank" rel="noopener">Restricted SharePoint Search sai em 31/01/2027</a><span>Aviso MC1395311 do Message Center.</span></li>
+        <li><a href="https://mc.merill.net/message/RM582697" target="_blank" rel="noopener">DLP de agentes no Purview: preview em jan/2027</a><span>Roadmap RM582697.</span></li>
+      </ul>
+      <p class="sources">Classificados e previsão do tempo são piada, não notícia.</p>
+    </section>
+
+    <section class="section pattern">
+      <p class="eyebrow">// o padrão de risco</p>
+      <h2>Quem concentra credencial e execução vira alvo.</h2>
+      <p class="section-copy">
+        O nome da ferramenta muda. O risco operacional continua: uma origem não validada chega a um componente com acesso amplo e capacidade de agir.
+      </p>
+      <p class="formula">acesso + automação + confiança = impacto ampliado</p>
+    </section>
+
+    <section class="section" id="perguntas">
+      <p class="eyebrow">// responde aí, na sua cabeça</p>
+      <h2>Quatro perguntas sobre o seu ambiente.</h2>
+      <ol class="checklist">
+        <li>Seu RAG lê de onde? SharePoint, banco, um monte de pasta?</li>
+        <li>Com qual identidade ele lê? App-only ou delegada?</li>
+        <li>Alguém revisou esse acesso depois que subiu pra produção?</li>
+        <li>O que aparece no SecOps se alguém abusar dele?</li>
+      </ol>
+      <p class="section-copy">Travou em três? A pulga já tá atrás da orelha.</p>
+    </section>
+
+    <section class="section" id="leitura">
+      <p class="eyebrow">// antes de plugar IA em tudo</p>
+      <h2>Lê o básico antes de conectar.</h2>
+      <p class="section-copy">
+        Na hora que o seu RAG lê um documento, aquilo já é dado pessoal sendo tratado, e a LGPD já tá valendo.
+        Recomendação de leitura, sem jabá: <strong>Guia Prático de Implementação da LGPD</strong>, de Daniel Donda.
+      </p>
+      <p><a class="cta" href="https://www.amazon.com.br/dp/6556250465" target="_blank" rel="noopener">Ver o livro na Amazon</a></p>
+    </section>
+
+    <section class="final-question">
+      <p class="eyebrow">// responda sem consultar ninguém</p>
+      <h2>Seu RAG tem mais acesso que o CISO?</h2>
+      <p>
+        Se a resposta não for imediata, talvez seja hora de revisar permissões, conectores, agentes, secrets e fontes de dados.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span class="terminal-line">$ você verificou este QR Code?</span>
+      <span class="terminal-line">$ seus agentes de IA verificam origem, contexto e permissão?</span>
+      <span class="talk-name">Seu RAG tem mais acesso que o CISO?</span>
+      <span class="stack">TDC Porto Alegre · 10/12/2026 · Segurança em IA</span>
+
+      <div class="author">
+        <span class="author-name">Mikio Nakamaru | Microsoft MVP | Cybersecurity Specialist</span>
+
+        <a
+          class="linkedin-link"
+          href="https://www.linkedin.com/in/mikionakamaru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Acessar o LinkedIn de Mikio Nakamaru"
+          aria-label="Acessar o LinkedIn de Mikio Nakamaru em uma nova aba"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.33V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.31 7.41a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.09 20.45H3.53V8.98h3.56v11.47zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      CONTADOR ANÔNIMO E OPCIONAL
+      Para zerar a contagem, altere COUNTER_NAME antes de publicar.
+      Se a API estiver indisponível ou bloqueada, o bloco fica oculto.
+      Teste o endpoint na rede do evento antes da apresentação.
+    */
+    const COUNTER_NAMESPACE = "rag-ciso-mikionakamaru";
+    const COUNTER_NAME = "qrcode-tdc-poa-2026";
+    const REQUEST_TIMEOUT_MS = 2500;
+
+    (function initializeCounter() {
+      const box = document.getElementById("countBox");
+      const number = document.getElementById("countNumber");
+      const label = document.getElementById("countLabel");
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_NAME}/up`, {
+        signal: controller.signal,
+        cache: "no-store"
+      })
+        .then((response) => response.ok ? response.json() : Promise.reject(new Error("contador indisponível")))
+        .then((data) => {
+          window.clearTimeout(timeout);
+          const value = data && (data.count ?? data.value);
+          if (typeof value !== "number") throw new Error("resposta inválida");
+
+          number.textContent = new Intl.NumberFormat("pt-BR").format(value);
+          label.textContent = value === 1
+            ? "acesso registrado nesta demonstração"
+            : "acessos registrados nesta demonstração";
+          box.classList.remove("hidden");
+        })
+        .catch(() => {
+          window.clearTimeout(timeout);
+        });
+    })();
+  </script>
+</body>
+</html>
