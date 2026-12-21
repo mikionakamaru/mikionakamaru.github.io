@@ -1,0 +1,31 @@
+<style>
+#exc-conclusao{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#exc-conclusao .ec-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+#exc-conclusao .ec-step{position:relative;border:1px solid #2a2f36;border-radius:10px;padding:10px 8px;text-align:center;font-size:12px;color:#9aa0a6;background:#0e1013;opacity:.45;transition:opacity .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+#exc-conclusao .ec-step strong{display:block;color:#e8eaed;font-size:13px;margin-bottom:2px}
+#exc-conclusao .ec-step.on{opacity:1;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 18px -6px var(--c);transform:translateY(-2px)}
+#exc-conclusao .ec-step.maybe{opacity:.85;border-color:var(--c);border-style:dashed}
+#exc-conclusao .ec-step.on::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:2px;border-radius:2px;background:var(--c);animation:ec-pulse 1.6s ease-in-out infinite}
+@keyframes ec-pulse{0%,100%{opacity:.25;transform:scaleX(.4)}50%{opacity:1;transform:scaleX(1)}}
+#exc-conclusao .ec-bloco{margin-bottom:12px}
+#exc-conclusao .ec-label{color:#9aa0a6;font-size:12px;margin-bottom:4px}
+#exc-conclusao .ec-opts{display:flex;flex-wrap:wrap;gap:6px}
+#exc-conclusao button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#exc-conclusao button:hover{border-color:#4BB1EA}
+#exc-conclusao button:focus-visible{outline:2px solid #4BB1EA;outline-offset:2px}
+#exc-conclusao .ec-opts button[aria-pressed="true"]{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#exc-conclusao .ec-out{border:1px solid var(--c,#2a2f36);border-left-width:5px;border-radius:10px;padding:12px 14px;margin-top:14px;background:#0e1013;transition:border-color .35s ease}
+#exc-conclusao .ec-faixa{font-size:20px;font-weight:700;color:var(--c,#e8eaed)}
+#exc-conclusao .ec-aviso{margin:8px 0 0;color:#F6F183;font-size:13px}
+#exc-conclusao .ec-sub{color:#9aa0a6;font-size:12px;margin:12px 0 4px}
+#exc-conclusao .ec-texto{margin:6px 0 0;line-height:1.55}
+#exc-conclusao .ec-out ul{margin:6px 0 0;padding-left:18px}
+#exc-conclusao .ec-out li{margin:3px 0}
+#exc-conclusao .ec-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;border-top:1px solid #2a2f36;padding-top:12px}
+#exc-conclusao .ec-preset{color:#4BB1EA}
+#exc-conclusao .ec-copiar{background:#9C7AD2;color:#0e1013;border-color:#9C7AD2;font-weight:700}
+@media (max-width:520px){#exc-conclusao .ec-chain{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){#exc-conclusao *,#exc-conclusao *::after{animation:none!important;transition:none!important}}
+</style>
+<div id="exc-conclusao" aria-label="Gerador de conclusão para a mitigação da CVE-2026-145693"><noscript>Ative o JavaScript para marcar o que você verificou e gerar a conclusão. Sem ele, use a lista do texto acima como checklist.</noscript></div>
+<script src="{{ '/assets/js/conclusao-exchange.js' | relative_url }}" defer></script>
