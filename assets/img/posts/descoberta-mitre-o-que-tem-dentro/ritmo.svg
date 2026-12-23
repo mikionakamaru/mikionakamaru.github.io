@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Montserrat, Arial, sans-serif">
+<rect width="900" height="380" rx="14" fill="#0e1013"/>
+<text x="450" y="36" fill="#e8eaed" font-size="18" text-anchor="middle" font-weight="700">Os mesmos comandos, dois ritmos</text>
+<text x="30" y="83" fill="#4BB1EA" font-size="14" text-anchor="start" font-weight="700">Admin num dia comum: 6 comandos em 8 horas</text>
+<line x1="30" y1="125" x2="870" y2="125" stroke="#2a2f36" stroke-width="3"/>
+<circle cx="60" cy="125" r="8" fill="#4BB1EA"/>
+<circle cx="190" cy="125" r="8" fill="#4BB1EA"/>
+<circle cx="350" cy="125" r="8" fill="#4BB1EA"/>
+<circle cx="520" cy="125" r="8" fill="#4BB1EA"/>
+<circle cx="650" cy="125" r="8" fill="#4BB1EA"/>
+<circle cx="840" cy="125" r="8" fill="#4BB1EA"/>
+<text x="60" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">whoami</text>
+<text x="190" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">ipconfig</text>
+<text x="350" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">net user</text>
+<text x="520" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">nltest</text>
+<text x="650" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">ipconfig</text>
+<text x="840" y="153" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">whoami</text>
+<rect x="372" y="206" width="156" height="78" rx="12" fill="#3a1f24" stroke="#F97066" stroke-width="2"/>
+<text x="30" y="203" fill="#F97066" font-size="14" text-anchor="start" font-weight="700">Invasor: 7 comandos em 7 minutos</text>
+<line x1="30" y1="245" x2="870" y2="245" stroke="#2a2f36" stroke-width="3"/>
+<circle cx="390" cy="245" r="8" fill="#F97066"/>
+<circle cx="408" cy="245" r="8" fill="#F97066"/>
+<circle cx="426" cy="245" r="8" fill="#F97066"/>
+<circle cx="444" cy="245" r="8" fill="#F97066"/>
+<circle cx="462" cy="245" r="8" fill="#F97066"/>
+<circle cx="480" cy="245" r="8" fill="#F97066"/>
+<circle cx="516" cy="245" r="8" fill="#F97066"/>
+<text x="450" y="273" fill="#9aa0a6" font-size="12" text-anchor="middle" font-weight="400">7 técnicas diferentes</text>
+<text x="450" y="325" fill="#9aa0a6" font-size="13" text-anchor="middle" font-weight="400">Olhando comando por comando, os dois parecem iguais.</text>
+<text x="450" y="348" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="700">O que separa um do outro é a variedade de técnicas em pouco tempo.</text>
+</svg>

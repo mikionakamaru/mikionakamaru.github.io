@@ -1,0 +1,28 @@
+<style>
+#rajada-sim{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#rajada-sim .rs-label{color:#9aa0a6;font-size:12px;margin:12px 0 5px}
+#rajada-sim .rs-opts{display:flex;flex-wrap:wrap;gap:6px}
+#rajada-sim button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+#rajada-sim button:hover{border-color:#4BB1EA}
+#rajada-sim button:focus-visible{outline:2px solid #4BB1EA;outline-offset:2px}
+#rajada-sim button.on{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#rajada-sim .rs-preset{color:#4BB1EA}
+#rajada-sim .rs-cmd{font-family:Consolas,Menlo,monospace;font-size:12px}
+#rajada-sim .rs-line{background:#0e1013;border:1px solid #2a2f36;border-radius:10px;padding:10px 12px;margin-top:14px;max-height:280px;overflow:auto}
+#rajada-sim .rs-ev{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:baseline;padding:4px 0;font-size:12px}
+#rajada-sim .rs-ev code{color:#e8eaed;background:none;border:0;padding:0;font-size:12px;word-break:break-word}
+#rajada-sim .rs-hora{color:#9aa0a6;font-variant-numeric:tabular-nums}
+#rajada-sim .rs-tec{color:#71E4D1;font-weight:700}
+#rajada-sim .rs-tec.nada{color:#9aa0a6;font-weight:400}
+#rajada-sim .rs-ev.hit{background:#3a1f24;border-radius:6px;padding-left:6px;padding-right:6px}
+#rajada-sim .rs-ev.hit .rs-tec{color:#F97066}
+#rajada-sim .rs-corte{border-top:1px dashed #F6F183;color:#F6F183;font-size:11px;padding-top:3px;margin-top:6px}
+#rajada-sim .rs-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#rajada-sim .rs-card{border:1px solid var(--c);border-left-width:5px;border-radius:10px;padding:10px 12px;background:#0e1013}
+#rajada-sim .rs-card span{display:block;color:#9aa0a6;font-size:12px}
+#rajada-sim .rs-card strong{font-size:20px;color:var(--c)}
+#rajada-sim .rs-msg{margin:12px 0 0}
+@media (max-width:520px){#rajada-sim .rs-cards{grid-template-columns:1fr}}
+</style>
+<div id="rajada-sim" role="group" aria-label="Simulador de rajada de descoberta"></div>
+<script src="{{ '/assets/js/rajada-sim.js' | relative_url }}" defer></script>
