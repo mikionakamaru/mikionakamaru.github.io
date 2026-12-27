@@ -1,0 +1,31 @@
+<style>
+#spray-sim{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#spray-sim .ss-label{color:#9aa0a6;font-size:12px;margin:12px 0 5px}
+#spray-sim .ss-opts{display:flex;flex-wrap:wrap;gap:6px}
+#spray-sim button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+#spray-sim button:hover{border-color:#4BB1EA}
+#spray-sim button:focus-visible{outline:2px solid #4BB1EA;outline-offset:2px}
+#spray-sim button.on{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#spray-sim .ss-preset{color:#4BB1EA}
+#spray-sim .ss-resumo{background:#0e1013;border:1px solid #2a2f36;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:13px;color:#c9cdd2}
+#spray-sim .ss-resumo strong{color:#F6F183}
+#spray-sim .ss-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#spray-sim .ss-card{border:1px solid #2a2f36;border-left:5px solid #2a2f36;border-radius:10px;padding:10px 12px;background:#0e1013}
+#spray-sim .ss-card.fogo{border-color:#F97066}
+#spray-sim .ss-card.aviso{border-color:#F6F183}
+#spray-sim .ss-nome{display:block;font-weight:700;font-size:13px}
+#spray-sim .ss-conta{display:block;color:#9aa0a6;font-size:12px;margin:2px 0 8px}
+#spray-sim .ss-barra{height:8px;background:#2a2f36;border-radius:4px;overflow:hidden;position:relative}
+#spray-sim .ss-barra i{display:block;height:100%;background:#4BB1EA;border-radius:4px}
+#spray-sim .ss-card.fogo .ss-barra i{background:#F97066}
+#spray-sim .ss-card.aviso .ss-barra i{background:#F6F183}
+#spray-sim .ss-val{display:block;font-size:12px;color:#c9cdd2;margin-top:6px}
+#spray-sim .ss-status{display:block;font-weight:700;margin-top:4px;color:#9aa0a6}
+#spray-sim .ss-card.fogo .ss-status{color:#F97066}
+#spray-sim .ss-card.aviso .ss-status{color:#F6F183}
+#spray-sim .ss-msg{margin:12px 0 0;font-size:14px}
+#spray-sim .ss-nota{color:#9aa0a6;font-size:11px;margin:10px 0 0}
+@media (max-width:520px){#spray-sim .ss-cards{grid-template-columns:1fr}}
+</style>
+<div id="spray-sim" role="group" aria-label="Simulador de ataque de senha e do que cada regra enxerga"></div>
+<script src="{{ '/assets/js/spray-sim.js' | relative_url }}" defer></script>
