@@ -1,6 +1,6 @@
 ---
-title: "O NAC gritou a noite inteira: de um alerta por evento a um incidente por problema"
-description: "Uma regra de evento crítico do NAC gerava centenas de alertas iguais. Como descobrir se era ataque ou queda de filial e reescrever a regra no Sentinel."
+title: "O ClearPass gritou a noite inteira: de um alerta por evento a um incidente por problema"
+description: "Uma regra de evento crítico do ClearPass gerava centenas de alertas iguais. Como saber se era ataque ou queda de filial e reescrever a regra no Sentinel."
 date: 2026-12-26 22:45:00 -0300
 categories: [Na prática, Microsoft Sentinel]
 tags: [sentinel, kql, nac, clearpass, refinamento de regras]
