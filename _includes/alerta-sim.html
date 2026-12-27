@@ -1,0 +1,21 @@
+<style>
+#alerta-sim{background:#151a1f;border:1px solid #2a2f36;border-radius:14px;padding:16px;margin:20px 0;color:#e8eaed;font-family:Montserrat,Arial,sans-serif;font-size:14px}
+#alerta-sim .as-label{color:#9aa0a6;font-size:12px;margin:12px 0 5px}
+#alerta-sim .as-opts{display:flex;flex-wrap:wrap;gap:6px}
+#alerta-sim button{background:#0e1013;color:#e8eaed;border:1px solid #2a2f36;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+#alerta-sim button:hover{border-color:#4BB1EA}
+#alerta-sim button:focus-visible{outline:2px solid #4BB1EA;outline-offset:2px}
+#alerta-sim button.on{background:#71E4D1;color:#0e1013;border-color:#71E4D1;font-weight:700}
+#alerta-sim .as-preset{color:#4BB1EA}
+#alerta-sim .as-resumo{margin:16px 0 0;color:#b8bcc4}
+#alerta-sim .as-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+#alerta-sim .as-card{border:1px solid var(--c);border-left-width:5px;border-radius:10px;padding:10px 12px;background:#0e1013}
+#alerta-sim .as-card span{display:block;color:#9aa0a6;font-size:12px}
+#alerta-sim .as-card strong{font-size:28px;color:var(--c);line-height:1.2}
+#alerta-sim .as-card .as-sub{margin-top:6px}
+#alerta-sim .as-msg{margin:12px 0 0}
+#alerta-sim .as-nota{margin:10px 0 0;color:#9aa0a6;font-size:12px}
+@media (max-width:620px){#alerta-sim .as-cards{grid-template-columns:1fr}}
+</style>
+<div id="alerta-sim" role="group" aria-label="Simulador de alertas e incidentes por problema"></div>
+<script src="{{ '/assets/js/alerta-sim.js' | relative_url }}" defer></script>

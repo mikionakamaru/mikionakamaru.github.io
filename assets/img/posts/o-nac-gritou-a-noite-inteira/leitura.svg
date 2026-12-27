@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Montserrat, Arial, sans-serif">
+  <rect width="900" height="300" rx="14" fill="#0e1013"/>
+  <text x="450" y="34" text-anchor="middle" fill="#e8eaed" font-size="18" font-weight="700">Quem ficou mudo na mesma hora?</text>
+  <g font-size="12" fill="#b8bcc4">
+    <text x="30" y="92">Nó da filial</text><text x="30" y="132">Firewall da filial</text><text x="30" y="172">Switches da filial</text>
+    <text x="30" y="212" fill="#e8eaed" font-weight="700">Leitura</text>
+  </g>
+  <g>
+    <text x="330" y="60" text-anchor="middle" fill="#F6F183" font-size="13" font-weight="700">Cenário A</text>
+    <rect x="170" y="78" width="100" height="18" rx="4" fill="#71E4D1"/><rect x="274" y="78" width="130" height="18" rx="4" fill="#14181d" stroke="#F97066" stroke-width="2"/><rect x="408" y="78" width="82" height="18" rx="4" fill="#71E4D1"/>
+    <rect x="170" y="118" width="100" height="18" rx="4" fill="#9C7AD2"/><rect x="274" y="118" width="130" height="18" rx="4" fill="#14181d" stroke="#F97066" stroke-width="2"/><rect x="408" y="118" width="82" height="18" rx="4" fill="#9C7AD2"/>
+    <rect x="170" y="158" width="100" height="18" rx="4" fill="#4BB1EA"/><rect x="274" y="158" width="130" height="18" rx="4" fill="#14181d" stroke="#F97066" stroke-width="2"/><rect x="408" y="158" width="82" height="18" rx="4" fill="#4BB1EA"/>
+    <text x="330" y="212" text-anchor="middle" fill="#e8eaed" font-size="13" font-weight="700">Tudo calou e voltou junto</text>
+    <text x="330" y="232" text-anchor="middle" fill="#b8bcc4" font-size="12">filial sem comunicação</text>
+    <text x="330" y="250" text-anchor="middle" fill="#b8bcc4" font-size="12">com o datacenter</text>
+  </g>
+  <line x1="520" y1="52" x2="520" y2="262" stroke="#2a2f36" stroke-width="2"/>
+  <g>
+    <text x="710" y="60" text-anchor="middle" fill="#F6F183" font-size="13" font-weight="700">Cenário B</text>
+    <rect x="550" y="78" width="100" height="18" rx="4" fill="#71E4D1"/><rect x="654" y="78" width="130" height="18" rx="4" fill="#14181d" stroke="#F97066" stroke-width="2"/><rect x="788" y="78" width="82" height="18" rx="4" fill="#71E4D1"/>
+    <rect x="550" y="118" width="320" height="18" rx="4" fill="#9C7AD2"/>
+    <rect x="550" y="158" width="320" height="18" rx="4" fill="#4BB1EA"/>
+    <text x="710" y="212" text-anchor="middle" fill="#e8eaed" font-size="13" font-weight="700">Só o nó calou</text>
+    <text x="710" y="232" text-anchor="middle" fill="#b8bcc4" font-size="12">problema no nó: serviço, disco,</text>
+    <text x="710" y="250" text-anchor="middle" fill="#b8bcc4" font-size="12">reinício ou alguém mexendo</text>
+  </g>
+  <text x="450" y="284" text-anchor="middle" fill="#b8bcc4" font-size="11">Barra cheia: log chegando. Barra vazada: sem log.</text>
+</svg>
